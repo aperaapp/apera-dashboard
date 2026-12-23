@@ -2,16 +2,16 @@
 const links = [[{
   label: 'General',
   icon: 'i-heroicons-user-circle',
-  to: '/settings',
+  to: '/dashboard/settings',
   exact: true
 }, {
   label: 'Admins',
   icon: 'i-heroicons-user-group',
-  to: '/settings/members'
+  to: '/dashboard/settings/members'
 }, {
   label: 'Notifications',
   icon: 'i-heroicons-bell',
-  to: '/settings/notifications'
+  to: '/dashboard/settings/notifications'
 }], []]
 </script>
 

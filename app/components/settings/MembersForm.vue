@@ -59,7 +59,6 @@ const { copy } = useClipboard()
 
 function genPassword() {
   const password = generatePassword(6)
-  console.log({ password })
   state.password = password;
   showPassword.value = true
   copy(password)

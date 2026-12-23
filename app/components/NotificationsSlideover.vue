@@ -15,7 +15,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
     <NuxtLink
       v-for="notification in notifications"
       :key="notification.id"
-      :to="`/inbox?id=${notification.id}`"
+      :to="`/dashboard/inbox?id=${notification.id}`"
       class="p-3 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer flex items-center gap-3 relative"
     >
       <UChip

@@ -14,7 +14,6 @@ export default eventHandler(async (event) => {
     email: string;
     password: string;
   };
-  console.log({ body: credentials });
   const result = LOGIN_SCHEMA.safeParse(credentials);
 
   if (result.error) {
@@ -23,8 +22,6 @@ export default eventHandler(async (event) => {
 
   const { data: authData, error: userError } =
     await client.auth.signInWithPassword(credentials);
-
-  console.log({ authData });
 
   if (userError) {
     return { data: null, error: userError };
@@ -41,8 +38,10 @@ export default eventHandler(async (event) => {
     .eq("id", authData.user.id)
     .single();
 
-  console.log("profile:", profile);
-  console.error(profileError ? profileError.message : "");
+  // Valid account, but not a dashboard admin: do not leave them signed in
+  if (profileError || !profile) {
+    await client.auth.signOut({ scope: "local" });
+  }
 
   if (profileError) {
     return { data: null, error: profileError };
