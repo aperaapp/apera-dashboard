@@ -66,7 +66,7 @@ const items = computed(() => [
         color="gray"
         variant="ghost"
         class="w-full"
-        :label="userStore.profile.name"
+        :label="userStore.profile.name || userStore.profile.email"
         :class="[open && 'bg-gray-50 dark:bg-gray-800']"
       >
         <template #leading>

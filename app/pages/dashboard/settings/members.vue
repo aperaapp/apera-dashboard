@@ -30,7 +30,7 @@ const filteredMembers = computed(() => {
 
   return admins.value.filter((admin) => {
     return (
-      admin.name.search(new RegExp(q.value, "i")) !== -1 ||
+      admin.name?.search(new RegExp(q.value, "i")) >= 0 ||
       admin.email.search(new RegExp(q.value, "i")) !== -1
     );
   });
