@@ -19,7 +19,7 @@ const items = computed(() => [
     {
       label: "Settings",
       icon: "i-heroicons-cog-8-tooth",
-      to: "/settings",
+      to: "/dashboard/settings",
     },
     {
       label: "Command menu",
@@ -44,6 +44,7 @@ const items = computed(() => [
         console.log("Logging out");
         console.log({ router });
         await supabase.auth.signOut();
+        userStore.profile = null;
         router.replace("/");
       },
     },

@@ -81,7 +81,7 @@ const footerLinks = [
   {
     label: "Add Admin",
     icon: "i-heroicons-plus",
-    to: "/settings/members",
+    to: "/dashboard/settings/members",
   },
   {
     label: "Help & Support",
